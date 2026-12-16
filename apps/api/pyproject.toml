@@ -1,0 +1,30 @@
+[project]
+name = "stock-dash-api"
+version = "0.1.0"
+description = "Lightweight stock + crypto dashboard API"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "sqlmodel>=0.0.16",
+    "yfinance>=0.2.40",
+    "aiogram>=3.4",
+    "httpx>=0.27",
+    "websockets>=12",
+    "python-dotenv>=1.0",
+    "pydantic-settings>=2.2",
+    "pdfplumber>=0.11",
+    # Browser TLS impersonation for data sources that block plain HTTP clients.
+    # Already present transitively via yfinance; pinned here as a direct dep.
+    "curl_cffi>=0.7",
+]
+
+[tool.uv]
+dev-dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #0b0e14;
+  color: #cdd6f4;
+}
+
+/* Hide native number-input spinners — we use ±% chips / explicit buttons. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ── Print / "Save as PDF" ────────────────────────────────────────────────
+   The app is a full-height flex shell with scroll containers, which by
+   default prints as a single clipped viewport. These rules let content flow
+   onto multiple pages and keep the dark theme (Chrome only paints dark
+   backgrounds when color-adjust is exact — re-theming every widget for paper
+   would be a much larger change). */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Controls (nav, filters, buttons) don't belong in an export. */
+  .print-hide {
+    display: none !important;
+  }
+
+  /* Scroll containers must expand instead of clipping at their box. */
+  .print-flow,
+  .print-flow * {
+    overflow: visible !important;
+  }
+  .print-flow {
+    height: auto !important;
+    max-height: none !important;
+  }
+  /* A sticky table head repeats itself oddly on paper; let the browser's own
+     table-header-group repetition handle it. */
+  .print-flow thead {
+    position: static !important;
+  }
+  thead {
+    display: table-header-group;
+  }
+
+  .print-block,
+  tr,
+  svg {
+    break-inside: avoid;
+  }
+}
