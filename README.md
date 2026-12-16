@@ -40,3 +40,7 @@ All keys are optional: Telegram alerts and the FRED housing series are disabled 
 
 On first start the refresh workers (yfinance, GURS, mortgage rates) populate the
 database; the API can be slow for the first ~30–60 s.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
